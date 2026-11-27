@@ -3,8 +3,8 @@
 ## Business Problem
 
 A web application is running inside Docker,
-but customers cannot connect because of
-an incorrect host port configuration.
+but users cannot connect because of an
+incorrect host port configuration.
 
 ## Environment
 
@@ -12,53 +12,80 @@ an incorrect host port configuration.
 - Docker Desktop
 - NGINX
 - Terminal
-- curl
 - TCP/IP networking
+- curl
 
 ## Architecture
 
-Client → Host Port → Docker → NGINX
+Correct configuration:
 
-Correct mapping:
-127.0.0.1:8080 → Container Port 80
+Client → Port 8080 → Docker → NGINX Port 80
 
-Incorrect mapping:
-127.0.0.1:8081 → Container Port 80
+Incorrect configuration:
+
+Client → Port 8081 → Docker → NGINX Port 80
 
 ## Troubleshooting Commands
 
+```bash
 docker ps -a
 docker port boom-port-wrong
-docker logs --tail 10 boom-port-wrong
-curl -i --max-time 5 http://127.0.0.1:8080/
+curl -I http://127.0.0.1:8081/
+docker start boom-port-good
+curl -I http://127.0.0.1:8080/
+```
 
 ## Root Cause
 
-The lab simulates a mismatch between the
-requested host port and the published port.
+The application was accessible on port 8081
+instead of the expected port 8080.
 
 ## Resolution
 
-Recreate the container using the correct
-host port mapping.
+Restored the original container and verified
+connectivity on port 8080.
 
-## Actual Results
+## Verified Results
 
-- Initial connectivity: [actual result]
-- Failure observed: [actual error]
-- Port mapping: [actual mapping]
-- Recovery test: [actual HTTP status]
+| Test | Result |
+|---|---|
+| Initial connectivity | HTTP 200 OK |
+| Incident | curl error 7 |
+| Incorrect port | 8081 |
+| Correct port | 8080 |
+| Recovery | HTTP 200 OK |
+
+## Additional Troubleshooting
+
+A container-name typo prevented removal of
+the original container. The resulting name
+conflict was resolved by starting the
+existing container.
+
+## Evidence
+
+Four terminal screenshots are included
+in this project folder.
 
 ## Security
 
-Bind the service to localhost to avoid
-unnecessary network exposure.
+The service is bound to 127.0.0.1 to
+restrict access to the local computer.
+
+## Skills Practiced
+
+- Docker networking
+- Incident troubleshooting
+- Root cause analysis
+- Service recovery
+- Technical documentation
 
 ## Lessons Learned
 
-[Explain what you learned in your own words.]
+[Write your own explanation here.]
 
 ## Status
 
-Lab completed.
-Independent technical assessment pending.
+Practical lab completed.
+Technical evidence verified.
+Independent assessment pending.
