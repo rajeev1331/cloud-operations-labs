@@ -19,11 +19,16 @@ incorrect host port configuration.
 
 Correct configuration:
 
-Client → Port 8080 → Docker → NGINX Port 80
+Client requests port 8080 -> Docker host port 8080
+-> NGINX container port 80
 
 Incorrect configuration:
 
-Client → Port 8081 → Docker → NGINX Port 80
+Client requests port 8080
+Docker exposes port 8081 -> NGINX container port 80
+
+The host port mismatch causes the connection failure.
+
 
 ## Troubleshooting Commands
 
@@ -80,12 +85,35 @@ restrict access to the local computer.
 - Service recovery
 - Technical documentation
 
+
 ## Lessons Learned
 
-[Write your own explanation here.]
+- A running container does not guarantee service availability.
+- Incorrect host port mapping can cause connection failures.
+- Docker ps helps identify published ports.
+- Containers must be recreated to change published ports.
+- HTTP 200 confirms successful service recovery.
+
+## Independent Troubleshooting Retest
+
+Date: 30 November 2026
+
+| Verification | Result |
+|---|---|
+| Expected host port | 9090 |
+| Incorrect host port | 9091 |
+| Initial connection | curl error 7 |
+| Corrected host port | 9090 |
+| Recovery | HTTP 200 OK |
+
+The port mismatch was identified independently.
+Container recreation was performed with guidance.
+The unrelated Open WebUI container remained running.
 
 ## Status
 
-Practical lab completed.
-Technical evidence verified.
-Independent assessment pending.
+- Original practical lab completed.
+- Troubleshooting retest completed on 30 November 2026.
+- Root cause independently identified.
+- Service recovery verified.
+- Final proficiency assessment pending.
